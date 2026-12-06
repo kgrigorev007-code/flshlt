@@ -59,9 +59,16 @@ jobs:
           set -o pipefail
           buildozer -v android debug 2>&1 | tee build.log
 
-      - name: Show errors from log
+           - name: Show errors from log
         if: failure()
-        run: grep -n -B 3 -iE "error:|traceback|fatal|failed" build.log | tail -80
+
+        run: |
+         if [ -f build.log ]; then
+            grep -n -B 3 -iE "error:|traceback|fatal|failed" build.log | tail -80
+          else
+            echo "build.log не создан — сборка упала на предыдущем шаге, смотрите его лог"
+          fi
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
