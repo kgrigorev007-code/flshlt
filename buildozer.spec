@@ -24,8 +24,7 @@ android.accept_sdk_license = True
 
 # Иконка и заставка: если файлов icon.png и presplash.png нет в
 # репозитории — удалите две строки ниже, иначе сборка упадёт
-icon.filename = icon.png
-presplash.filename = presplash.png
+
 
 [buildozer]
 log_level = 2
