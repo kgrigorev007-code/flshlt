@@ -7,10 +7,7 @@ source.include_exts = py,png,kv
 version = 1.0
 requirements = python3,kivy==2.3.0,pyjnius
 orientation = portrait
-
 android.archs = arm64-v8a
-android.skip_update = True
-android.accept_sdk_license = True
 
 # Разрешения и возможности
 android.permissions = CAMERA
@@ -31,3 +28,4 @@ presplash.filename = presplash.png
 [buildozer]
 log_level = 2
 warn_on_root = 1
+
