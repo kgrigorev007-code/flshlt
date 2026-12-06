@@ -8,14 +8,19 @@ version = 1.0
 requirements = python3,kivy==2.3.0,pyjnius
 orientation = portrait
 
-# Разрешения и возможности — каждая опция встречается ровно один раз
+# Разрешения и возможности
 android.permissions = CAMERA
 android.add_features = android.hardware.camera.flash
-android.minapi = 23
-android.sdk_build_tools_version = 34.0.0
 
-# Иконка и заставка: если файлов icon.png и presplash.png нет в репозитории —
-# удалите две строки ниже, иначе сборка упадёт
+# Версии SDK: фиксируем api и запрещаем Buildozer обновлять SDK,
+# чтобы он не тянул битую preview-версию build-tools 38.0.0rc1
+android.api = 34
+android.minapi = 23
+android.skip_update = True
+android.accept_sdk_license = True
+
+# Иконка и заставка: если файлов icon.png и presplash.png нет в
+# репозитории — удалите две строки ниже, иначе сборка упадёт
 icon.filename = icon.png
 presplash.filename = presplash.png
 
