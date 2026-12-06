@@ -32,6 +32,12 @@ android.permissions = CAMERA,FLASHLIGHT
 
 android.accept_sdk_license = True
 
+android.permissions = CAMERA
+android.add_features = android.hardware.camera.flash
+android.minapi = 23
+android.sdk_build_tools_version = 34.0.0
+
+
 [buildozer]
 
 log_level = 2
