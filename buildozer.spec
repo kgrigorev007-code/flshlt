@@ -8,6 +8,8 @@ version = 1.0
 requirements = python3,kivy==2.3.0,pyjnius
 orientation = portrait
 android.archs = arm64-v8a
+p4a.python_version = 3.11
+
 
 # Разрешения и возможности
 android.permissions = CAMERA
