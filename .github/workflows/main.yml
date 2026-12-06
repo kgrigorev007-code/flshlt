@@ -1,11 +1,4 @@
- name: Build APK
-        run: |
-          set -o pipefail
-          buildozer -v android debug 2>&1 | tee build.log
-
-      name: Show errors from log
-        if: failure()
-        run: grep -n -B 3 -iE "error:|traceback|fatal|failed" build.log | tail -80
+name: Build APK
 
 on:
   push:
@@ -34,10 +27,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y zip unzip openjdk-17-jdk autoconf libtool \
             pkg-config zlib1g-dev libncurses-dev cmake libffi-dev \
-            libssl-dev build-essential ccache
-            sudo apt-get update
-          sudo apt-get install -y zip unzip openjdk-17-jdk autoconf libtool \
-            pkg-config zlib1g-dev libncurses-dev cmake libffi-dev \
             libssl-dev build-essential ccache libltdl-dev
 
       - name: Install Buildozer
@@ -62,8 +51,17 @@ jobs:
           echo "--- Установленные build-tools и платформы ---"
           ls -la "$SDK/build-tools" "$SDK/platforms"
 
+      - name: Show spec keys
+        run: grep -nE "permissions|add_features|minapi|skip_update|accept_sdk|requirements|archs" buildozer.spec
+
       - name: Build APK
-        run: buildozer -v android debug
+        run: |
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee build.log
+
+      - name: Show errors from log
+        if: failure()
+        run: grep -n -B 3 -iE "error:|traceback|fatal|failed" build.log | tail -80
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
