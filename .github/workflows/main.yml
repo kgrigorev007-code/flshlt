@@ -43,7 +43,13 @@ jobs:
           unzip -q cmdtools.zip
           mv cmdline-tools tools
           yes | tools/bin/sdkmanager --sdk_root="$PWD" --licenses
-          tools/bin/sdkmanager --sdk_root="$PWD" platform-tools "build-tools;34.0.0" "build-tools;37.0.2" "platforms;android-34"
+          tools/bin/sdkmanager --sdk_root="$PWD" platform-tools
+          tools/bin/sdkmanager --sdk_root="$PWD" "build-tools;34.0.0" || echo "34.0.0 недоступна"
+          tools/bin/sdkmanager --sdk_root="$PWD" "build-tools;36.0.0" || echo "36.0.0 недоступна"
+          tools/bin/sdkmanager --sdk_root="$PWD" "platforms;android-34" || echo "android-34 недоступна"
+          tools/bin/sdkmanager --sdk_root="$PWD" "platforms;android-35" || echo "android-35 недоступна"
+          echo "--- Установленные build-tools и платформы ---"
+          ls -la "$SDK/build-tools" "$SDK/platforms"
 
       - name: Build APK
         run: buildozer -v android debug
