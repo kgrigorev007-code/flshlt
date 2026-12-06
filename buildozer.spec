@@ -5,7 +5,7 @@ package.domain = org.example.flashlight
 source.dir = .
 source.include_exts = py,png,kv
 version = 1.0
-requirements = python3==3.11.1,hostpython3==3.11.1,kivy==2.3.0,pyjnius
+requirements = python3==3.11.1,hostpython3==3.11.1,kivy==2.3.1,pyjnius
 orientation = portrait
 android.archs = arm64-v8a
 p4a.python_version = 3.11
