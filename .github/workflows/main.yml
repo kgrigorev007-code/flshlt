@@ -1,4 +1,11 @@
-name: Build APK
+ name: Build APK
+        run: |
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee build.log
+
+      name: Show errors from log
+        if: failure()
+        run: grep -n -B 3 -iE "error:|traceback|fatal|failed" build.log | tail -80
 
 on:
   push:
