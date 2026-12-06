@@ -52,7 +52,7 @@ jobs:
           ls -la "$SDK/build-tools" "$SDK/platforms"
 
       - name: Show spec keys
-        run: grep -nE "permissions|add_features|minapi|skip_update|accept_sdk|requirements|archs" buildozer.spec
+        run: grep -nE "permissions|add_features|minapi|skip_update|accept_sdk|requirements|archs|python_version" buildozer.spec
 
       - name: Build APK
         run: |
