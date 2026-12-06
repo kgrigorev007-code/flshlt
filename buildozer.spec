@@ -9,6 +9,9 @@ version = 0.1
 
 p4a.python_version = 3.11
 
+android.sdk_build_tools_version = 34.0.0
+
+
 # Папка с исходниками проекта
 source.dir = C:\Users\Konstantin\Desktop\1
 
@@ -18,6 +21,8 @@ requirements = hostpython3==3.11.9,python3==3.11.9,kivy
 
 
 orientation = portrait
+
+android.add_features = android.hardware.camera.flash
 
 android.minapi = 23
 android.api = 31
